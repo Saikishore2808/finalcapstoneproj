@@ -1,0 +1,63 @@
+pipeline {
+    agent any
+
+    tools {
+        nodejs 'NodeJS-20'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'master', url: 'https://github.com/your-repo/movie-booking-frontend.git'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                sh 'npm ci'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'npm run build -- --configuration=production'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'npm run test'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t movie-booking-frontend:latest .'
+            }
+        }
+
+        stage('Docker Push') {
+            steps {
+                echo 'Push to Docker registry (configure credentials)'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploy to EC2 instance'
+            }
+        }
+    }
+
+    post {
+        always {
+            cleanWs()
+        }
+        success {
+            echo 'Frontend pipeline completed successfully!'
+        }
+        failure {
+            echo 'Frontend pipeline failed!'
+        }
+    }
+}

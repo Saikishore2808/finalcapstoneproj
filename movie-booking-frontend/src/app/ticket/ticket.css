@@ -1,0 +1,104 @@
+.ticket-container {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+  min-height: calc(100vh - 114px);
+  align-items: flex-start;
+}
+
+.ticket-card {
+  background: #1a1a2e;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 550px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.ticket-header {
+  background: linear-gradient(135deg, #e94560, #c73652);
+  padding: 1.5rem 2rem;
+  text-align: center;
+}
+
+.ticket-header h2 {
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.booking-id {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+}
+
+.ticket-status {
+  text-align: center;
+  padding: 0.5rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.ticket-status.confirmed {
+  background: rgba(100, 255, 218, 0.1);
+  color: #64ffda;
+}
+
+.ticket-status.cancelled {
+  background: rgba(233, 69, 96, 0.1);
+  color: #e94560;
+}
+
+.ticket-body {
+  padding: 1.5rem 2rem;
+}
+
+.ticket-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.ticket-field {
+  flex: 1;
+}
+
+.ticket-field .label {
+  display: block;
+  color: #a8b2d1;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.2rem;
+}
+
+.ticket-field .value {
+  color: #ccd6f6;
+  font-weight: 500;
+}
+
+.ticket-field .value.highlight {
+  color: #e94560;
+  font-weight: 700;
+}
+
+.ticket-field .value.amount {
+  color: #64ffda;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.ticket-footer {
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  border-top: 1px dashed #233554;
+}
+
+.ticket-footer .btn-primary,
+.ticket-footer .btn-secondary {
+  padding: 0.6rem 1.5rem;
+  font-size: 0.9rem;
+}

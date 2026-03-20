@@ -1,0 +1,76 @@
+@if (booking()) {
+<div class="ticket-container">
+  <div class="ticket-card">
+    <div class="ticket-header">
+      <h2>🎬 NMS Cinemas</h2>
+      <p class="booking-id">Booking #{{ booking()!.id }}</p>
+    </div>
+
+    <div class="ticket-status" [class.confirmed]="booking()!.status === 'CONFIRMED'" [class.cancelled]="booking()!.status === 'CANCELLED'">
+      {{ booking()!.status }}
+    </div>
+
+    <div class="ticket-body">
+      <div class="ticket-row">
+        <div class="ticket-field">
+          <span class="label">Movie</span>
+          <span class="value">{{ booking()!.show.movie.title }}</span>
+        </div>
+        <div class="ticket-field">
+          <span class="label">Genre</span>
+          <span class="value">{{ booking()!.show.movie.genre }}</span>
+        </div>
+      </div>
+
+      <div class="ticket-row">
+        <div class="ticket-field">
+          <span class="label">Theatre</span>
+          <span class="value">{{ booking()!.show.theatre.name }}</span>
+        </div>
+        <div class="ticket-field">
+          <span class="label">Location</span>
+          <span class="value">{{ booking()!.show.theatre.location }}</span>
+        </div>
+      </div>
+
+      <div class="ticket-row">
+        <div class="ticket-field">
+          <span class="label">Date</span>
+          <span class="value">{{ booking()!.show.showDate }}</span>
+        </div>
+        <div class="ticket-field">
+          <span class="label">Time</span>
+          <span class="value">{{ booking()!.show.showTime }}</span>
+        </div>
+      </div>
+
+      <div class="ticket-row">
+        <div class="ticket-field">
+          <span class="label">Seats</span>
+          <span class="value highlight">{{ booking()!.seats }}</span>
+        </div>
+        <div class="ticket-field">
+          <span class="label">No. of Seats</span>
+          <span class="value">{{ booking()!.numberOfSeats }}</span>
+        </div>
+      </div>
+
+      <div class="ticket-row">
+        <div class="ticket-field">
+          <span class="label">Transaction ID</span>
+          <span class="value">{{ booking()!.transactionId }}</span>
+        </div>
+        <div class="ticket-field">
+          <span class="label">Total Amount</span>
+          <span class="value amount">₹{{ booking()!.totalAmount }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticket-footer">
+      <a routerLink="/my-bookings" class="btn-secondary">My Bookings</a>
+      <a routerLink="/movies" class="btn-primary">Book More</a>
+    </div>
+  </div>
+</div>
+}

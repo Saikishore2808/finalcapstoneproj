@@ -1,0 +1,84 @@
+<div class="container">
+  <h1 class="page-title">🎬 Movies</h1>
+
+  <!-- Filters -->
+  <div class="filters">
+    <div class="filter-group">
+      <input type="text" [(ngModel)]="searchQuery" (ngModelChange)="applyFilters()" placeholder="🔍 Search movies..." class="search-input" />
+    </div>
+    <div class="filter-group">
+      <select [(ngModel)]="selectedGenre" (ngModelChange)="applyFilters()">
+        <option value="">All Genres</option>
+        @for (genre of genres(); track genre) {
+          <option [value]="genre">{{ genre }}</option>
+        }
+      </select>
+    </div>
+    <div class="filter-group">
+      <select [(ngModel)]="selectedLanguage" (ngModelChange)="applyFilters()">
+        <option value="">All Languages</option>
+        @for (lang of languages(); track lang) {
+          <option [value]="lang">{{ lang }}</option>
+        }
+      </select>
+    </div>
+    <button class="btn-secondary btn-clear" (click)="clearFilters()">Clear</button>
+  </div>
+
+  <!-- Movie Grid -->
+  <div class="movie-grid">
+    @for (movie of filteredMovies(); track movie.id) {
+      <div class="card movie-card" (click)="selectMovie(movie)">
+        <div class="movie-poster">
+          <img [src]="movie.posterUrl" [alt]="movie.title" />
+          <div class="movie-rating">⭐ {{ movie.rating }}</div>
+        </div>
+        <div class="movie-info">
+          <h3>{{ movie.title }}</h3>
+          <p class="movie-meta">{{ movie.genre }} • {{ movie.language }}</p>
+          <p class="movie-meta">{{ movie.duration }} min</p>
+          <p class="movie-desc">{{ movie.description }}</p>
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (filteredMovies().length === 0) {
+    <div class="no-results">
+      <p>No movies found matching your criteria.</p>
+    </div>
+  }
+
+  <!-- Show Modal -->
+  @if (selectedMovie()) {
+    <div class="modal-overlay" (click)="closeShows()">
+      <div class="modal" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2>{{ selectedMovie()!.title }} - Shows</h2>
+          <button class="btn-close" (click)="closeShows()">✕</button>
+        </div>
+        <div class="modal-body">
+          @if (shows().length > 0) {
+            <div class="show-list">
+              @for (show of shows(); track show.id) {
+                <div class="show-item">
+                  <div class="show-details">
+                    <p class="show-theatre">🏛️ {{ show.theatre.name }}</p>
+                    <p class="show-location">📍 {{ show.theatre.location }}</p>
+                    <p class="show-time">📅 {{ show.showDate }} &nbsp; 🕐 {{ show.showTime }}</p>
+                    <p class="show-price">💰 ₹{{ show.price }} &nbsp; 🪑 {{ show.availableSeats }} seats left</p>
+                  </div>
+                  <button class="btn-primary" (click)="bookShow(show)" [disabled]="show.availableSeats === 0">
+                    {{ show.availableSeats > 0 ? 'Book Now' : 'Sold Out' }}
+                  </button>
+                </div>
+              }
+            </div>
+          } @else {
+            <p class="no-shows">No shows available for this movie.</p>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

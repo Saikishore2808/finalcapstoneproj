@@ -1,0 +1,99 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  padding: 0 2rem;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.brand {
+  color: #e94560;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-icon {
+  font-size: 1.8rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: #a8b2d1;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #e94560;
+}
+
+.user-name {
+  color: #64ffda;
+  font-weight: 500;
+}
+
+.btn-nav {
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  border: 1px solid #e94560;
+  color: #e94560 !important;
+  transition: all 0.3s;
+}
+
+.btn-nav:hover {
+  background: #e94560;
+  color: #fff !important;
+}
+
+.btn-register {
+  background: #e94560;
+  color: #fff !important;
+}
+
+.btn-register:hover {
+  background: #c73652;
+}
+
+.btn-logout {
+  background: transparent;
+  color: #a8b2d1;
+  border: 1px solid #a8b2d1;
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.btn-logout:hover {
+  border-color: #e94560;
+  color: #e94560;
+}
+
+main {
+  min-height: calc(100vh - 64px - 50px);
+}
+
+.footer {
+  background: #1a1a2e;
+  color: #a8b2d1;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.85rem;
+}

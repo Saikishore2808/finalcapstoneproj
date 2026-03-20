@@ -1,0 +1,61 @@
+@if (paymentData()) {
+<div class="payment-container">
+  <div class="payment-card">
+    <h2>💳 Payment</h2>
+
+    <div class="order-summary">
+      <h3>Order Summary</h3>
+      <div class="summary-row">
+        <span>Movie</span>
+        <span>{{ paymentData().movieTitle }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Theatre</span>
+        <span>{{ paymentData().theatreName }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Date & Time</span>
+        <span>{{ paymentData().showDate }} | {{ paymentData().showTime }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Seats</span>
+        <span>{{ paymentData().seats }}</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total Amount</span>
+        <span>₹{{ paymentData().totalAmount }}</span>
+      </div>
+    </div>
+
+    @if (error()) {
+      <div class="error-msg">{{ error() }}</div>
+    }
+
+    <form (ngSubmit)="processPayment()">
+      <div class="form-group">
+        <label for="cardName">Cardholder Name</label>
+        <input type="text" id="cardName" [(ngModel)]="cardName" name="cardName" placeholder="Name on card" required />
+      </div>
+      <div class="form-group">
+        <label for="cardNumber">Card Number</label>
+        <input type="text" id="cardNumber" [(ngModel)]="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="expiry">Expiry Date</label>
+          <input type="text" id="expiry" [(ngModel)]="expiry" name="expiry" placeholder="MM/YY" maxlength="5" required />
+        </div>
+        <div class="form-group">
+          <label for="cvv">CVV</label>
+          <input type="password" id="cvv" [(ngModel)]="cvv" name="cvv" placeholder="***" maxlength="3" required />
+        </div>
+      </div>
+      <button type="submit" class="btn-primary btn-full" [disabled]="processing()">
+        {{ processing() ? 'Processing...' : 'Pay ₹' + paymentData().totalAmount }}
+      </button>
+    </form>
+
+    <p class="secure-note">🔒 Your payment is secure and encrypted</p>
+  </div>
+</div>
+}

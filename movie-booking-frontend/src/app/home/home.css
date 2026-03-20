@@ -1,0 +1,116 @@
+.hero {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  padding: 5rem 2rem;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.highlight {
+  color: #e94560;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  color: #a8b2d1;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-hero {
+  font-size: 1.1rem;
+  padding: 1rem 2.5rem;
+  display: inline-block;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.movie-card {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.movie-poster {
+  position: relative;
+  height: 350px;
+  overflow: hidden;
+}
+
+.movie-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.movie-card:hover .movie-poster img {
+  transform: scale(1.05);
+}
+
+.movie-rating {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 0.3rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.upcoming-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #e94560;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.movie-info {
+  padding: 1rem;
+}
+
+.movie-info h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: #ccd6f6;
+}
+
+.movie-meta {
+  color: #a8b2d1;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.release-date {
+  color: #64ffda;
+  font-size: 0.85rem;
+}
+
+.btn-book {
+  display: block;
+  text-align: center;
+  padding: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.upcoming-section {
+  padding-bottom: 3rem;
+}
+
+.upcoming {
+  opacity: 0.85;
+}

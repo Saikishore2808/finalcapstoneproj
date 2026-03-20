@@ -1,0 +1,35 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Login</h2>
+    <p class="auth-subtitle">Welcome back! Sign in to book tickets.</p>
+
+    @if (error()) {
+      <div class="error-msg">{{ error() }}</div>
+    }
+
+    <form #loginForm="ngForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" [(ngModel)]="email" name="email" #emailField="ngModel" placeholder="Enter your email" required pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" />
+        @if (emailField.invalid && emailField.touched) {
+          <small class="field-error">Please enter a valid email address.</small>
+        }
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" [(ngModel)]="password" name="password" #passwordField="ngModel" placeholder="Enter your password" required minlength="4" />
+        @if (passwordField.invalid && passwordField.touched) {
+          <small class="field-error">Password must be at least 4 characters.</small>
+        }
+      </div>
+      <button type="submit" class="btn-primary btn-full" [disabled]="loading()">{{ loading() ? 'Signing in...' : 'Login' }}</button>
+    </form>
+
+    <p class="auth-footer">
+      Don't have an account? <a routerLink="/register">Register here</a>
+    </p>
+    <p class="auth-footer">
+      <a routerLink="/admin/login">Admin Login</a>
+    </p>
+  </div>
+</div>

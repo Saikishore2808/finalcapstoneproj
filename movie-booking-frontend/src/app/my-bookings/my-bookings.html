@@ -1,0 +1,36 @@
+<div class="container">
+  <h1 class="page-title">🎟️ My Bookings</h1>
+
+  @if (bookings().length === 0) {
+    <div class="no-bookings">
+      <p>You haven't booked any tickets yet.</p>
+      <a routerLink="/movies" class="btn-primary">Browse Movies</a>
+    </div>
+  }
+
+  <div class="bookings-list">
+    @for (booking of bookings(); track booking.id) {
+      <div class="booking-card" [class.cancelled]="booking.status === 'CANCELLED'">
+        <div class="booking-header">
+          <h3>{{ booking.show.movie.title }}</h3>
+          <span class="status" [class.confirmed]="booking.status === 'CONFIRMED'" [class.status-cancelled]="booking.status === 'CANCELLED'">
+            {{ booking.status }}
+          </span>
+        </div>
+        <div class="booking-details">
+          <p>🏛️ {{ booking.show.theatre.name }} - {{ booking.show.theatre.location }}</p>
+          <p>📅 {{ booking.show.showDate }} | 🕐 {{ booking.show.showTime }}</p>
+          <p>🪑 Seats: <strong>{{ booking.seats }}</strong></p>
+          <p>💰 Amount: <strong>₹{{ booking.totalAmount }}</strong></p>
+          <p class="txn-id">Transaction: {{ booking.transactionId }}</p>
+        </div>
+        <div class="booking-actions">
+          <a [routerLink]="['/ticket', booking.id]" class="btn-secondary btn-sm">View Ticket</a>
+          @if (booking.status === 'CONFIRMED') {
+            <button class="btn-cancel btn-sm" (click)="cancelBooking(booking.id)">Cancel Booking</button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

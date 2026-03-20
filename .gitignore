@@ -1,0 +1,18 @@
+# Node
+node_modules/
+dist/
+.angular/
+
+# Maven
+target/
+*.jar
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Env
+.env
+*.log

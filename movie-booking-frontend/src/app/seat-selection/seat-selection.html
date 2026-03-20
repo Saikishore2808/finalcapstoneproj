@@ -1,0 +1,54 @@
+@if (show()) {
+<div class="container seat-container">
+  <h1 class="page-title">Select Your Seats</h1>
+
+  <div class="show-info-bar">
+    <span>🎬 {{ show()!.movie.title }}</span>
+    <span>🏛️ {{ show()!.theatre.name }}</span>
+    <span>📅 {{ show()!.showDate }}</span>
+    <span>🕐 {{ show()!.showTime }}</span>
+    <span>💰 ₹{{ show()!.price }}/seat</span>
+  </div>
+
+  <div class="screen">
+    <div class="screen-label">SCREEN</div>
+  </div>
+
+  <div class="seat-map">
+    @for (row of rows; track row) {
+      <div class="seat-row">
+        <span class="row-label">{{ row }}</span>
+        @for (num of getSeatNumbers(); track num) {
+          <button
+            class="seat"
+            [class.booked]="isSeatBooked(getSeatId(row, num))"
+            [class.selected]="isSeatSelected(getSeatId(row, num))"
+            [disabled]="isSeatBooked(getSeatId(row, num))"
+            (click)="toggleSeat(getSeatId(row, num))"
+            [title]="getSeatId(row, num)"
+          >
+            {{ num }}
+          </button>
+        }
+        <span class="row-label">{{ row }}</span>
+      </div>
+    }
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="seat-demo available"></span> Available</div>
+    <div class="legend-item"><span class="seat-demo selected"></span> Selected</div>
+    <div class="legend-item"><span class="seat-demo booked"></span> Booked</div>
+  </div>
+
+  <div class="booking-summary">
+    <div class="summary-info">
+      <p><strong>Selected Seats:</strong> {{ selectedSeats().length > 0 ? selectedSeats().join(', ') : 'None' }}</p>
+      <p><strong>Total:</strong> ₹{{ getTotalPrice() }}</p>
+    </div>
+    <button class="btn-primary" (click)="proceedToPayment()" [disabled]="selectedSeats().length === 0">
+      Proceed to Payment
+    </button>
+  </div>
+</div>
+}

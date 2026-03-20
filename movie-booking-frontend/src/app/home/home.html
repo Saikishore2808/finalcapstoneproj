@@ -1,0 +1,47 @@
+<div class="hero">
+  <div class="hero-content">
+    <h1>Welcome to <span class="highlight">NMS Cinemas</span></h1>
+    <p>Book your favorite movie tickets online at genuine prices. Experience the magic of cinema!</p>
+    <a routerLink="/movies" class="btn-primary btn-hero">Browse Movies</a>
+  </div>
+</div>
+
+<section class="container">
+  <h2 class="section-title">🎬 Now Showing</h2>
+  <div class="movie-grid">
+    @for (movie of movies(); track movie.id) {
+      <div class="card movie-card">
+        <div class="movie-poster">
+          <img [src]="movie.posterUrl" [alt]="movie.title" />
+          <div class="movie-rating">⭐ {{ movie.rating }}</div>
+        </div>
+        <div class="movie-info">
+          <h3>{{ movie.title }}</h3>
+          <p class="movie-meta">{{ movie.genre }} • {{ movie.language }} • {{ movie.duration }} min</p>
+          <a [routerLink]="['/movies']" class="btn-primary btn-book">Book Now</a>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+@if (upcomingMovies().length > 0) {
+  <section class="container upcoming-section">
+    <h2 class="section-title">🎥 Coming Soon</h2>
+    <div class="movie-grid">
+      @for (movie of upcomingMovies(); track movie.id) {
+        <div class="card movie-card upcoming">
+          <div class="movie-poster">
+            <img [src]="movie.posterUrl" [alt]="movie.title" />
+            <div class="upcoming-badge">Coming Soon</div>
+          </div>
+          <div class="movie-info">
+            <h3>{{ movie.title }}</h3>
+            <p class="movie-meta">{{ movie.genre }} • {{ movie.language }}</p>
+            <p class="release-date">Release: {{ movie.releaseDate }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+}

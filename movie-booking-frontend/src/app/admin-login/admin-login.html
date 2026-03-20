@@ -1,0 +1,22 @@
+<div class="auth-container">
+  <div class="auth-card admin-card">
+    <h2>🔐 Admin Login</h2>
+    <p class="auth-subtitle">Access the admin dashboard</p>
+
+    @if (error()) {
+      <div class="error-msg">{{ error() }}</div>
+    }
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="email">Admin Email</label>
+        <input type="email" id="email" [(ngModel)]="email" name="email" placeholder="admin@nmscinemas.com" required />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" [(ngModel)]="password" name="password" placeholder="Enter admin password" required />
+      </div>
+      <button type="submit" class="btn-primary btn-full">Login as Admin</button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,250 @@
+<div class="container admin-container">
+  <h1 class="page-title">🎛️ Admin Dashboard</h1>
+
+  @if (message) {
+    <div class="alert" [class.alert-success]="messageType === 'success'" [class.alert-error]="messageType === 'error'">
+      {{ message }}
+    </div>
+  }
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button [class.active]="activeTab === 'movies'" (click)="activeTab = 'movies'">Movies</button>
+    <button [class.active]="activeTab === 'theatres'" (click)="activeTab = 'theatres'">Theatres</button>
+    <button [class.active]="activeTab === 'shows'" (click)="activeTab = 'shows'">Shows</button>
+  </div>
+
+  <!-- Movies Tab -->
+  @if (activeTab === 'movies') {
+    <div class="tab-content">
+      <h2 class="section-title">{{ editingMovieId ? 'Edit Movie' : 'Add Movie' }}</h2>
+      <form (ngSubmit)="saveMovie()" class="admin-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Title</label>
+            <input type="text" [(ngModel)]="movieForm.title" name="title" required />
+          </div>
+          <div class="form-group">
+            <label>Genre</label>
+            <input type="text" [(ngModel)]="movieForm.genre" name="genre" placeholder="Action, Comedy, Sci-Fi..." required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Language</label>
+            <input type="text" [(ngModel)]="movieForm.language" name="language" required />
+          </div>
+          <div class="form-group">
+            <label>Duration (min)</label>
+            <input type="number" [(ngModel)]="movieForm.duration" name="duration" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Rating</label>
+            <input type="number" [(ngModel)]="movieForm.rating" name="rating" step="0.1" max="10" />
+          </div>
+          <div class="form-group">
+            <label>Release Date</label>
+            <input type="date" [(ngModel)]="movieForm.releaseDate" name="releaseDate" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Poster URL</label>
+          <input type="text" [(ngModel)]="movieForm.posterUrl" name="posterUrl" placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea [(ngModel)]="movieForm.description" name="description" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select [(ngModel)]="movieForm.status" name="status">
+            <option value="ACTIVE">Active</option>
+            <option value="UPCOMING">Upcoming</option>
+            <option value="EXPIRED">Expired</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">{{ editingMovieId ? 'Update' : 'Add' }} Movie</button>
+          @if (editingMovieId) {
+            <button type="button" class="btn-secondary" (click)="resetMovieForm()">Cancel</button>
+          }
+        </div>
+      </form>
+
+      <h2 class="section-title">All Movies</h2>
+      <div class="data-table">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Genre</th>
+              <th>Language</th>
+              <th>Duration</th>
+              <th>Rating</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (movie of movies; track movie.id) {
+              <tr>
+                <td>{{ movie.id }}</td>
+                <td>{{ movie.title }}</td>
+                <td>{{ movie.genre }}</td>
+                <td>{{ movie.language }}</td>
+                <td>{{ movie.duration }}m</td>
+                <td>{{ movie.rating }}</td>
+                <td><span class="badge">{{ movie.status }}</span></td>
+                <td>
+                  <button class="btn-edit" (click)="editMovie(movie)">Edit</button>
+                  <button class="btn-delete" (click)="deleteMovie(movie.id)">Delete</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+
+  <!-- Theatres Tab -->
+  @if (activeTab === 'theatres') {
+    <div class="tab-content">
+      <h2 class="section-title">{{ editingTheatreId ? 'Edit Theatre' : 'Add Theatre' }}</h2>
+      <form (ngSubmit)="saveTheatre()" class="admin-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" [(ngModel)]="theatreForm.name" name="name" required />
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" [(ngModel)]="theatreForm.location" name="location" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Total Seats</label>
+          <input type="number" [(ngModel)]="theatreForm.totalSeats" name="totalSeats" required />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">{{ editingTheatreId ? 'Update' : 'Add' }} Theatre</button>
+          @if (editingTheatreId) {
+            <button type="button" class="btn-secondary" (click)="resetTheatreForm()">Cancel</button>
+          }
+        </div>
+      </form>
+
+      <h2 class="section-title">All Theatres</h2>
+      <div class="data-table">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Location</th>
+              <th>Total Seats</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (theatre of theatres; track theatre.id) {
+              <tr>
+                <td>{{ theatre.id }}</td>
+                <td>{{ theatre.name }}</td>
+                <td>{{ theatre.location }}</td>
+                <td>{{ theatre.totalSeats }}</td>
+                <td>
+                  <button class="btn-edit" (click)="editTheatre(theatre)">Edit</button>
+                  <button class="btn-delete" (click)="deleteTheatre(theatre.id)">Delete</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+
+  <!-- Shows Tab -->
+  @if (activeTab === 'shows') {
+    <div class="tab-content">
+      <h2 class="section-title">Add Show</h2>
+      <form (ngSubmit)="addShow()" class="admin-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Movie</label>
+            <select [(ngModel)]="showForm.movieId" name="movieId" required>
+              <option value="">Select Movie</option>
+              @for (movie of movies; track movie.id) {
+                <option [value]="movie.id">{{ movie.title }}</option>
+              }
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Theatre</label>
+            <select [(ngModel)]="showForm.theatreId" name="theatreId" required>
+              <option value="">Select Theatre</option>
+              @for (theatre of theatres; track theatre.id) {
+                <option [value]="theatre.id">{{ theatre.name }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Show Date</label>
+            <input type="date" [(ngModel)]="showForm.showDate" name="showDate" required />
+          </div>
+          <div class="form-group">
+            <label>Show Time</label>
+            <input type="text" [(ngModel)]="showForm.showTime" name="showTime" placeholder="10:00 AM" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Price (₹)</label>
+          <input type="number" [(ngModel)]="showForm.price" name="price" required />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Add Show</button>
+        </div>
+      </form>
+
+      <h2 class="section-title">All Shows</h2>
+      <div class="data-table">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Movie</th>
+              <th>Theatre</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Price</th>
+              <th>Available</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (show of shows; track show.id) {
+              <tr>
+                <td>{{ show.id }}</td>
+                <td>{{ show.movie.title }}</td>
+                <td>{{ show.theatre.name }}</td>
+                <td>{{ show.showDate }}</td>
+                <td>{{ show.showTime }}</td>
+                <td>₹{{ show.price }}</td>
+                <td>{{ show.availableSeats }}</td>
+                <td>
+                  <button class="btn-delete" (click)="deleteShow(show.id)">Delete</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</div>

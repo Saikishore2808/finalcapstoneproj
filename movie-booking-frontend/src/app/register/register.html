@@ -1,0 +1,46 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Register</h2>
+    <p class="auth-subtitle">Create your account to start booking.</p>
+
+    @if (error()) {
+      <div class="error-msg">{{ error() }}</div>
+    }
+
+    <form #registerForm="ngForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="name">Full Name <span class="required">*</span></label>
+        <input type="text" id="name" [(ngModel)]="name" name="name" #nameField="ngModel" placeholder="Enter your full name" required minlength="2" />
+        @if (nameField.invalid && nameField.touched) {
+          <small class="field-error">Name must be at least 2 characters.</small>
+        }
+      </div>
+      <div class="form-group">
+        <label for="email">Email <span class="required">*</span></label>
+        <input type="email" id="email" [(ngModel)]="email" name="email" #emailField="ngModel" placeholder="Enter your email" required pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" />
+        @if (emailField.invalid && emailField.touched) {
+          <small class="field-error">Please enter a valid email address.</small>
+        }
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" [(ngModel)]="phone" name="phone" #phoneField="ngModel" placeholder="10-digit phone number" pattern="[0-9]{10}" />
+        @if (phoneField.invalid && phoneField.touched) {
+          <small class="field-error">Phone number must be 10 digits.</small>
+        }
+      </div>
+      <div class="form-group">
+        <label for="password">Password <span class="required">*</span></label>
+        <input type="password" id="password" [(ngModel)]="password" name="password" #passwordField="ngModel" placeholder="Min 6 characters" required minlength="6" />
+        @if (passwordField.invalid && passwordField.touched) {
+          <small class="field-error">Password must be at least 6 characters.</small>
+        }
+      </div>
+      <button type="submit" class="btn-primary btn-full" [disabled]="loading()">{{ loading() ? 'Creating account...' : 'Register' }}</button>
+    </form>
+
+    <p class="auth-footer">
+      Already have an account? <a routerLink="/login">Login here</a>
+    </p>
+  </div>
+</div>

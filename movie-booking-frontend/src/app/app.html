@@ -1,0 +1,30 @@
+<nav class="navbar">
+  <a routerLink="/home" class="brand">
+    <span class="brand-icon">🎬</span> NMS Cinemas
+  </a>
+  <div class="nav-links">
+    <a routerLink="/home">Home</a>
+    <a routerLink="/movies">Movies</a>
+    @if (authService.loggedIn() && !authService.admin()) {
+      <a routerLink="/my-bookings">My Bookings</a>
+    }
+    @if (authService.admin()) {
+      <a routerLink="/admin/dashboard">Dashboard</a>
+    }
+    @if (!authService.loggedIn()) {
+      <a routerLink="/login" class="btn-nav">Login</a>
+      <a routerLink="/register" class="btn-nav btn-register">Register</a>
+    } @else {
+      <span class="user-name">Hi, {{ authService.user()?.name }}</span>
+      <button class="btn-nav btn-logout" (click)="logout()">Logout</button>
+    }
+  </div>
+</nav>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  <p>&copy; 2026 NMS Cinemas. All rights reserved.</p>
+</footer>

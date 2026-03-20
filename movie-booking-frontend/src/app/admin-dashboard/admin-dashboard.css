@@ -1,0 +1,160 @@
+.admin-container {
+  max-width: 1100px;
+}
+
+.tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid #233554;
+}
+
+.tabs button {
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  border: none;
+  color: #a8b2d1;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.3s;
+}
+
+.tabs button.active {
+  color: #e94560;
+  border-bottom-color: #e94560;
+}
+
+.tabs button:hover {
+  color: #e94560;
+}
+
+.tab-content {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.admin-form {
+  background: #1a1a2e;
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.data-table {
+  overflow-x: auto;
+  border-radius: 12px;
+  background: #1a1a2e;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #16213e;
+}
+
+th {
+  padding: 1rem;
+  text-align: left;
+  color: #ccd6f6;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+td {
+  padding: 0.85rem 1rem;
+  color: #a8b2d1;
+  border-top: 1px solid #233554;
+  font-size: 0.9rem;
+}
+
+tr:hover td {
+  background: rgba(233, 69, 96, 0.05);
+}
+
+.badge {
+  background: rgba(100, 255, 218, 0.1);
+  color: #64ffda;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.btn-edit {
+  background: transparent;
+  color: #64ffda;
+  border: 1px solid #64ffda;
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  margin-right: 0.5rem;
+  transition: all 0.3s;
+}
+
+.btn-edit:hover {
+  background: #64ffda;
+  color: #1a1a2e;
+}
+
+.btn-delete {
+  background: transparent;
+  color: #e94560;
+  border: 1px solid #e94560;
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.3s;
+}
+
+.btn-delete:hover {
+  background: #e94560;
+  color: #fff;
+}
+
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.alert-success {
+  background: rgba(100, 255, 218, 0.1);
+  border: 1px solid #64ffda;
+  color: #64ffda;
+}
+
+.alert-error {
+  background: rgba(233, 69, 96, 0.1);
+  border: 1px solid #e94560;
+  color: #e94560;
+}
